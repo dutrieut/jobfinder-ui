@@ -43,14 +43,14 @@ Marks (Like / Applied) are kept in memory until the page is reloaded.
 
 Query parameters of the dev page:
 
-| Parameter          | Effect                                                     |
-| ------------------ | ---------------------------------------------------------- |
-| `?theme=dark`      | dark host theme                                            |
-| `?uids`            | `show_jobs` was called with `uids` ("Picked by the agent") |
-| `?silent`          | the host never answers ("Open this view from an MCP client") |
-| `?no-context`      | `ui/initialize` answers without a `hostContext`            |
-| `?no-model-context`| `ui/update-model-context` is not supported                 |
-| `?no-open-link`    | `ui/open-link` is not supported                            |
+| Parameter           | Effect                                                       |
+| ------------------- | ------------------------------------------------------------ |
+| `?theme=dark`       | dark host theme                                              |
+| `?uids`             | `show_jobs` was called with `uids` ("Picked by the agent")   |
+| `?silent`           | the host never answers ("Open this view from an MCP client") |
+| `?no-context`       | `ui/initialize` answers without a `hostContext`              |
+| `?no-model-context` | `ui/update-model-context` is not supported                   |
+| `?no-open-link`     | `ui/open-link` is not supported                              |
 
 The mock host is imported behind `import.meta.env.DEV`: it is not part of the production build.
 
