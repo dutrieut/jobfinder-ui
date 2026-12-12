@@ -83,18 +83,13 @@ function Detail({
   const scored = detail.score_details !== null;
   const state = scoreState(scored, detail.score);
   const published = formatDate(detail.published_at);
-  const found = formatDate(detail.found_at);
   const offer = isHttpUrl(detail.url) ? detail.url : null;
-  const dates = [
-    published && `${strings.published} ${published}`,
-    found && `${strings.found} ${found}`,
-  ].filter((part) => part);
 
   return (
     <article>
       <h2>{detail.title ?? strings.untitled}</h2>
       <p className="meta">
-        {[detail.company, detail.location, ...dates].filter((part) => part).join(' · ')}
+        {[detail.company, detail.location, published].filter((part) => part).join(' · ')}
       </p>
 
       <div className="actions">

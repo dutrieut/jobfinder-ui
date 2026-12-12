@@ -26,8 +26,6 @@ export const strings = {
   like: 'Like',
   applyMark: 'Applied',
   openOffer: 'Open the offer',
-  published: 'Published',
-  found: 'Found',
   noDescription: 'No description.',
   selectJob: 'Select a job to see it here.',
   jobGone: 'This job is no longer stored.',
