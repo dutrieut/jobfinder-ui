@@ -33,6 +33,11 @@ npm run check          # lint, format:check, typecheck, test, build: run it befo
 `scripts/check-dist.mjs` fails the build if `dist/` holds anything but `index.html`, or if the HTML
 references an external resource. It prints the size of the file.
 
+## Continuous integration
+
+`.github/workflows/ci.yml` runs on every pull request and on pushes to `main`: `npm ci`, lint,
+format check, typecheck and tests (the same steps as `npm run check`, without the build).
+
 ## Trying the view with the mock host
 
 `npm run dev` opens the view inside an iframe played by a mock host (`src/dev/`). The mock host
