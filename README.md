@@ -37,22 +37,29 @@ references an external resource. It prints the size of the file.
 
 `.github/workflows/ci.yml` runs on every pull request and on pushes to `main`: `npm ci`, lint,
 format check, typecheck and tests (the same steps as `npm run check`, without the build). The
-release workflow reuses it (`workflow_call`).
+release workflow reuses it (`workflow_call`). `.github/workflows/zizmor.yml` audits the workflows
+themselves with [zizmor](https://docs.zizmor.sh/) on the same triggers (configuration in
+`.github/zizmor.yml`).
 
 ## Release
 
-A release is made by hand: in the GitHub Actions tab, run the `Release` workflow
-(`.github/workflows/release.yml`) on `main` with:
+1. Open a pull request "Prepare vX.Y.Z" with the changelog entry and the version bump:
 
-- `tag`: the new version, `vX.Y.Z` (it must not exist yet);
-- `notes`: the release notes, required. Say which jobfinder tool contract the build targets.
+   ```bash
+   npm version X.Y.Z --no-git-tag-version   # updates package.json and package-lock.json
+   ```
 
-Or from the command line: `gh workflow run release.yml -f tag=v1.2.0 -f notes='...'`.
+   and a `## X.Y.Z` section in `CHANGELOG.md` (no `v` in the title), which says which jobfinder tool
+   contract the build targets. Merge it.
 
-The workflow runs the CI, builds, then creates the tag and a release titled `UI X.Y.Z` with two
-assets: `index.html` and `index.html.sha256` (`sha256sum` format). The names do not contain the
-version: it is in the tag, so the download URL is
-`https://github.com/dutrieut/jobfinder-ui/releases/download/<tag>/index.html`.
+2. In the GitHub Actions tab, run the `Release` workflow (`.github/workflows/release.yml`) on
+   `main` with the input `tag`: `vX.Y.Z`. Or: `gh workflow run release.yml -f tag=vX.Y.Z`.
+
+The workflow fails if the tag already exists, or if the tag, the version of `package.json` and the
+`CHANGELOG.md` section do not agree. Otherwise it runs the CI, builds, then creates the tag and a
+release titled `UI X.Y.Z`, with the changelog section as notes and two assets: `index.html` and
+`index.html.sha256` (`sha256sum` format). The names do not contain the version: it is in the tag, so
+the download URL is `https://github.com/dutrieut/jobfinder-ui/releases/download/<tag>/index.html`.
 
 ## Trying the view with the mock host
 
