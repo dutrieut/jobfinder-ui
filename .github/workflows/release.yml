@@ -4,11 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: Version tag to create (vX.Y.Z)
-        required: true
-        type: string
-      notes:
-        description: Release notes (say which jobfinder tool contract the build targets)
+        description: Version tag to create (vX.Y.Z), as in package.json and CHANGELOG.md
         required: true
         type: string
 
@@ -24,10 +20,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - name: Check the branch, the tag and the notes
+        with:
+          persist-credentials: false
+      - name: Check the branch, the tag, the version and the changelog
         env:
+          GH_TOKEN: ${{ github.token }}
           TAG: ${{ inputs.tag }}
-          NOTES: ${{ inputs.notes }}
         run: |
           if [ "$GITHUB_REF" != "refs/heads/main" ]; then
             echo "A release can only be made from main (running on $GITHUB_REF)." >&2
@@ -37,12 +35,23 @@ jobs:
             echo "The tag must look like vX.Y.Z." >&2
             exit 1
           fi
-          if git ls-remote --exit-code --tags origin "refs/tags/$TAG" > /dev/null; then
+          if out=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$TAG" 2>&1); then
             echo "The tag $TAG already exists." >&2
             exit 1
+          elif ! printf '%s' "$out" | grep -q 'HTTP 404'; then
+            echo "Could not check the tag: $out" >&2
+            exit 1
           fi
+          VERSION="${TAG#v}"
+          PACKAGE_VERSION="$(jq -r .version package.json)"
+          if [ "$PACKAGE_VERSION" != "$VERSION" ]; then
+            echo "package.json says $PACKAGE_VERSION, the tag says $VERSION." >&2
+            echo "Bump it with: npm version $VERSION --no-git-tag-version" >&2
+            exit 1
+          fi
+          NOTES="$(sed 's/\r$//' CHANGELOG.md | awk -v v="$VERSION" '$0 == "## " v {found=1; next} /^## / {found=0} found')"
           if [ -z "$(printf '%s' "$NOTES" | tr -d '[:space:]')" ]; then
-            echo "The release notes are empty." >&2
+            echo "CHANGELOG.md has no section '## $VERSION', or it is empty." >&2
             exit 1
           fi
 
@@ -57,6 +66,8 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
@@ -74,10 +85,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ inputs.tag }}
-          NOTES: ${{ inputs.notes }}
         run: |
-          printf '%s\n' "$NOTES" > notes.md
+          VERSION="${TAG#v}"
+          sed 's/\r$//' CHANGELOG.md | awk -v v="$VERSION" '$0 == "## " v {found=1; next} /^## / {found=0} found' > notes.md
           gh release create "$TAG" release/index.html release/index.html.sha256 \
             --target "$GITHUB_SHA" \
-            --title "UI ${TAG#v}" \
+            --title "UI $VERSION" \
             --notes-file notes.md
