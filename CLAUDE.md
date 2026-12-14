@@ -148,7 +148,7 @@ To try the real thing, run the jobfinder server (`uv run jobfinder mcp` in the j
 
 ## Release
 
-A tag `vX.Y.Z` triggers the GitHub Actions workflow: `npm ci`, lint, typecheck, test, build, then a release with `index.html` as an asset, **named with the version and accompanied by its SHA-256** (`index.html.sha256`), so that jobfinder can pin and verify what it downloads. Never publish a build that did not pass the checks. The release notes say which jobfinder tool contract the build targets (the tool names and the fields above); a breaking change of the contract is a major version.
+The release is made by hand: run the `Release` workflow (`workflow_dispatch`, from `main` only) with two inputs, `tag` (`vX.Y.Z`, must not exist yet) and `notes` (required). It runs the CI (lint, format check, typecheck, test), builds, then creates the tag and a release titled `UI X.Y.Z` with two assets, **`index.html` and its SHA-256 `index.html.sha256`** (the `sha256sum` format). The version is carried by the tag and the title, not by the asset names: jobfinder downloads `releases/download/<tag>/index.html`, checks it against the `.sha256`, and pins the tag on its side. Never publish a build that did not pass the checks. The release notes say which jobfinder tool contract the build targets (the tool names and the fields above); a breaking change of the contract is a major version.
 
 ## Notes
 

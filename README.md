@@ -36,7 +36,23 @@ references an external resource. It prints the size of the file.
 ## Continuous integration
 
 `.github/workflows/ci.yml` runs on every pull request and on pushes to `main`: `npm ci`, lint,
-format check, typecheck and tests (the same steps as `npm run check`, without the build).
+format check, typecheck and tests (the same steps as `npm run check`, without the build). The
+release workflow reuses it (`workflow_call`).
+
+## Release
+
+A release is made by hand: in the GitHub Actions tab, run the `Release` workflow
+(`.github/workflows/release.yml`) on `main` with:
+
+- `tag`: the new version, `vX.Y.Z` (it must not exist yet);
+- `notes`: the release notes, required. Say which jobfinder tool contract the build targets.
+
+Or from the command line: `gh workflow run release.yml -f tag=v1.2.0 -f notes='...'`.
+
+The workflow runs the CI, builds, then creates the tag and a release titled `UI X.Y.Z` with two
+assets: `index.html` and `index.html.sha256` (`sha256sum` format). The names do not contain the
+version: it is in the tag, so the download URL is
+`https://github.com/dutrieut/jobfinder-ui/releases/download/<tag>/index.html`.
 
 ## Trying the view with the mock host
 
