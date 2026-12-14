@@ -1,0 +1,8 @@
+rules:
+  unpinned-uses:
+    config:
+      policies:
+        # The actions of GitHub itself are pinned by their major version.
+        actions/*: ref-pin
+  self-repository:
+    disable: true
