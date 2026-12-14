@@ -12,6 +12,6 @@ if (import.meta.env.DEV && window.parent === window) {
   const { mountMockHost } = await import('./dev/mockHost');
   mountMockHost(root);
 } else {
-  const host = createHostApi(new HostConnection(), { name: 'jobfinder-ui', version: '0.0.0' });
+  const host = createHostApi(new HostConnection(), { name: 'jobfinder-ui', version: '0.1.0' });
   createRoot(root).render(<App host={host} />);
 }
