@@ -163,6 +163,8 @@ describe('App', () => {
 
   describe('search', () => {
     it('reloads from offset 0 once, 300 ms after the last keystroke', async () => {
+      // The clock must only move when the test moves it: the 299 ms / 1 ms check is exact.
+      vi.useFakeTimers({ shouldAdvanceTime: false });
       const fake = setup();
       await showPage(fake);
       const box = screen.getByRole('searchbox', { name: 'Search jobs' });
