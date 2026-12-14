@@ -1,4 +1,5 @@
 import { createRoot } from 'react-dom/client';
+import { version } from '../package.json';
 import { App } from './App';
 import { HostConnection, createHostApi } from './host';
 import './styles.css';
@@ -12,6 +13,6 @@ if (import.meta.env.DEV && window.parent === window) {
   const { mountMockHost } = await import('./dev/mockHost');
   mountMockHost(root);
 } else {
-  const host = createHostApi(new HostConnection(), { name: 'jobfinder-ui', version: '0.1.0' });
+  const host = createHostApi(new HostConnection(), { name: 'jobfinder-ui', version });
   createRoot(root).render(<App host={host} />);
 }
