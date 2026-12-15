@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.1.1
+
+Released on 2026-12-15.
+
+### Contract
+
+- No change: still targets the jobfinder tools `list_jobs`, `get_job`, `set_liked` and `set_applied`,
+  and the `JobSummary`, `JobPage` and `JobDetail` models described in `CLAUDE.md`.
+
+### Fixes
+
+- The score is rounded for display, for a clearer view.
+
 ## 0.1.0
 
 Released on 2026-12-14.
