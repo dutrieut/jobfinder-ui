@@ -19,6 +19,6 @@ export function scoreLevel(score: number): ScoreLevel {
 }
 
 export function scoreState(scored: boolean, score: number | null): ScoreState {
-  if (score !== null) return { kind: 'scored', value: score, level: scoreLevel(score) };
+  if (score !== null) return { kind: 'scored', value: Math.round(score), level: scoreLevel(score) };
   return scored ? { kind: 'rejected' } : { kind: 'unscored' };
 }
